@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f1ea;
+  --ink: #231f1a;
+  --muted: #6d655c;
+  --line: #ddd4c6;
+  --card: #fffdf8;
+  --accent: #1f6b45;
+  --on-accent: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1916;
+    --ink: #f3efe6;
+    --muted: #b3aa9e;
+    --line: #3c362e;
+    --card: #25211c;
+    --accent: #8fbf9f;
+    --on-accent: #14241b;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.45 ui-sans-serif, system-ui, sans-serif;
+}
