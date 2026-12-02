@@ -35,6 +35,15 @@ describe('diagramSvg', () => {
     expect(diagramSvg(g!, 'Guitar G')).toContain('>3fr<')
   })
 
+  it('gives open G a separate finger for each end of the chord', () => {
+    const g = voicingsFor('guitar', parseNote('G')!.pc, 'maj', 6).find(
+      (voicing) => pattern(voicing.frets) === '320003',
+    )
+    expect(g).toBeTruthy()
+    const nums = [...diagramSvg(g!, 'Guitar G').matchAll(/class="finger"[^>]*>(\d)</g)].map((match) => match[1])
+    expect(nums).toEqual(['2', '1', '3'])
+  })
+
   it('marks a muted low string on an open C', () => {
     const shapes = voicingsFor('guitar', parseNote('C')!.pc, 'maj', 8)
     const c = shapes.find((voicing) => pattern(voicing.frets) === 'x32010')

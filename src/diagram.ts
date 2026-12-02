@@ -25,19 +25,24 @@ function fingers(frets: number[], barre?: Barre): number[] {
     })
     next = 2
   }
-  const levels = [...new Set(frets.filter((fret, index) => fret > 0 && assigned[index] === 0))].sort(
-    (a, b) => a - b,
-  )
-  const at = new Map<number, number>()
-  for (const fret of levels) {
-    at.set(fret, Math.min(4, next))
+
+  // Same finger only when the strings actually touch. Open G's two 3rd-fret
+  // notes are not one finger.
+  const pending = frets
+    .map((fret, index) => ({ fret, index }))
+    .filter((note) => note.fret > 0 && assigned[note.index] === 0)
+    .sort((a, b) => a.fret - b.fret || a.index - b.index)
+
+  for (const note of pending) {
+    const left = note.index > 0 ? note.index - 1 : -1
+    if (left >= 0 && frets[left] === note.fret && assigned[left] > 0) {
+      assigned[note.index] = assigned[left]
+      continue
+    }
+    assigned[note.index] = Math.min(4, next)
     if (next < 4) next += 1
   }
-  return frets.map((fret, index) => {
-    if (assigned[index]) return assigned[index]
-    if (fret <= 0) return 0
-    return at.get(fret) ?? 0
-  })
+  return assigned
 }
 
 function covered(index: number, fret: number, barre?: Barre): boolean {
